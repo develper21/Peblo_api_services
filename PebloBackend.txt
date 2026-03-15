@@ -1,0 +1,293 @@
+﻿Peblo AI Backend Engineer Challenge
+Assignment: Build a Mini Content Ingestion + Adaptive Quiz Engine
+Overview
+At Peblo, we are building an AI-powered learning platform that ingests educational content and converts it into interactive learning experiences such as quizzes, games, and adaptive assessments.
+This assignment is designed to evaluate your ability to:
+    • Design AI-driven backend systems
+
+    • Process raw content sources
+
+    • Structure data pipelines
+
+    • Integrate LLMs meaningfully
+
+    • Build clean backend APIs
+
+    • Think about system architecture
+
+The goal is to build a prototype pipeline that ingests educational content from PDFs and generates quiz questions from it.
+
+Assignment Objective
+Build a backend system that:
+    1. Ingests content from PDF files
+
+    2. Extracts and structures the content
+
+    3. Generates quiz questions using an LLM
+
+    4. Stores structured data in a database
+
+    5. Serves quizzes through API endpoints
+
+    6. Adjusts difficulty based on student responses.
+
+Input Provided by Peblo
+For this challenge, we have provided three PDF files containing educational content. These PDFs represent the type of learning material typically ingested by the Peblo platform and are designed to simulate real educational resources used in classrooms.
+The provided PDFs cover different subjects and grade levels, allowing you to demonstrate how your system handles a variety of educational topics.
+    1) Grammar and Vocabulary:  peblo_pdf_grade4_english_grammar.pdf
+    2) Plants and Animals: peblo_pdf_grade3_science_plants_animals.pdf
+    3) Numbers, counting and shapes: peblo_pdf_grade1_math_numbers.pdf
+These PDFs simulate the type of learning material Peblo ingests.
+Your job is to take this raw educational content and turn it into structured quiz questions.
+
+System Requirements
+Your system should implement the following components.
+
+1. Content Ingestion
+The system should accept a PDF file and extract text from it.
+Expected output:
+    • Extract usable content
+
+    • Clean the text
+
+    • Break content into manageable segments/chunks
+
+Example internal representation:
+{
+ "source_id": "SRC_001",
+ "chunk_id": "SRC_001_CH_01",
+ "grade": 1,
+ "subject": "Math",
+ "topic": "Shapes",
+ "text": "A triangle has three sides..."
+}
+You may design your own schema.
+
+2. Structured Storage
+Store extracted content in a database.
+Database choice is up to you. Examples:
+    • SQLite
+
+    • PostgreSQL
+
+    • MongoDB
+
+Your schema should support:
+    • source documents
+
+    • content chunks
+
+    • generated quiz questions
+
+    • student answers
+
+
+3. Quiz Generation
+Using an LLM of your choice, generate quiz questions from the extracted content.
+Required question types:
+    • Multiple Choice Questions (MCQ)
+
+    • True / False
+
+    • Fill in the blank
+
+Example expected output:
+{
+ "question": "How many sides does a triangle have?",
+ "type": "MCQ",
+ "options": ["2","3","4","5"],
+ "answer": "3",
+ "difficulty": "easy",
+ "source_chunk_id": "SRC_001_CH_01"
+}
+Important:
+ Generated questions must maintain traceability to the source chunk.
+
+4. Quiz Retrieval API
+Expose an endpoint that returns quiz questions.
+Example:
+GET /quiz?topic=shapes&difficulty=easy
+The system should return a list of questions.
+
+5. Student Answer Submission
+Expose an endpoint where student answers can be submitted.
+Example:
+POST /submit-answer
+Example input:
+{
+ "student_id": "S001",
+ "question_id": "Q12",
+ "selected_answer": "3"
+}
+
+6. Adaptive Difficulty
+Implement simple logic to adjust quiz difficulty based on performance.
+Example rule:
+    • Correct answer → difficulty increases
+
+    • Incorrect answer → difficulty decreases
+
+You may design the algorithm.
+
+Suggested API Endpoints
+You may structure your APIs differently, but a typical design could include:
+POST /ingest
+POST /generate-quiz
+GET /quiz
+POST /submit-answer
+
+Technology Choices
+You are free to choose your stack.
+Examples:
+Backend
+    • Python (FastAPI / Flask)
+
+    • Node.js (Express / NestJS)
+
+Database
+    • SQLite
+
+    • PostgreSQL
+
+    • MongoDB
+
+LLM providers
+    • OpenAI
+
+    • Anthropic
+
+    • Google Gemini
+
+    • Any equivalent service
+
+You may use your own API keys during development.
+Do not commit secrets to your repository.
+
+Important Expectations
+We are not evaluating UI.
+Focus on:
+    • system design
+
+    • data modeling
+
+    • clean backend architecture
+
+    • AI usage
+
+    • code quality
+
+    • documentation
+
+
+
+Submission Requirements
+Please submit the following:
+1. GitHub Repository
+Your repository should contain:
+    • source code
+
+    • setup instructions
+
+    • README explaining architecture
+
+    • .env.example file
+
+Example .env.example
+LLM_API_KEY=
+DATABASE_URL=
+Do not commit real credentials.
+
+2. Setup Instructions
+Your README should include:
+    • how to install dependencies
+
+    • how to run the backend
+
+    • how to configure environment variables
+
+    • how to test endpoints
+
+
+3. Demo Video 
+Provide a 5–10 minute walkthrough loom video showing:
+    • ingestion of the provided PDFs
+
+    • extracted structured content
+
+    • generated quiz questions
+
+    • API endpoints working
+
+    • adaptive logic in action
+
+This helps us evaluate your system quickly.
+
+4. Sample Outputs
+Include sample outputs such as:
+    • extracted JSON content
+
+    • generated quiz questions
+
+    • example API responses
+
+    • database schema or dump
+
+
+Optional (Nice to Have)
+These are not required but will be viewed positively:
+    • duplicate question detection
+
+    • question validation
+
+    • embeddings for similarity detection
+
+    • caching
+
+    • evaluation logic for question quality
+
+
+Evaluation Criteria
+Your submission will be evaluated on:
+Area
+What we evaluate
+System design
+Architecture and data flow
+Backend engineering
+API structure and modularity
+AI integration
+Effective and structured use of LLMs
+Data modeling
+Schema clarity and extensibility
+Code quality
+Clean, readable code
+Documentation
+Clarity of README and setup
+
+Important Guidelines
+Please ensure:
+    • No secrets or API keys are committed
+
+    • Code is well structured and documented
+
+    • The system can run locally using environment variables
+
+    • Generated questions reference source content
+
+
+Submission
+Submission Instructions
+    1. Open the Google Form: https://forms.gle/6re5JGsiUgyGBc5r7 
+    2. Fill in your personal details.
+    3. In the Role Selection section, choose “Backend AI Engineer.”
+    4. Paste the GitHub repository link in the designated field.
+    5. Upload the Demo Video (MP4 format) in the appropriate upload section of the form.
+    6. If you have multiple files, compress and zip them and then upload the file. 
+    7. Name your demo video using the following format: YourName_JuniorBackendAIEngineer_Demo.mp4
+    8. Review all the information to ensure accuracy.
+    9. Finally, submit the form.
+
+Final Note
+This challenge is meant to simulate a small version of the AI systems we build at Peblo.
+We are not expecting a perfect system — we are interested in how you approach the problem and structure your solution.
+We look forward to reviewing your work.
+
